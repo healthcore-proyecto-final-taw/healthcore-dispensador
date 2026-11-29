@@ -1,0 +1,14 @@
+<%- include('partials/encabezado') %>
+<h1>Escribe los datos de tu receta</h1>
+<p class="ayuda">Los encuentras en la receta que te entregó tu médico.</p>
+<form method="POST" action="/receta" autocomplete="off">
+  <label for="folio">Folio</label>
+  <input class="campo" id="folio" name="folio" value="<%= folio %>" autofocus>
+  <label for="codigo">Código</label>
+  <input class="campo" id="codigo" name="codigo" value="<%= codigo %>">
+  <% if (aviso) { %>
+    <p class="aviso"><%= aviso %></p>
+  <% } %>
+  <button class="boton">Siguiente</button>
+</form>
+<%- include('partials/pie') %>

@@ -10,6 +10,11 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use((req, res, next) => {
+  res.locals.modo = process.env.CORE_URL ? 'Conectado al núcleo' : 'Modo simulado';
+  res.locals.paso = 0;
+  next();
+});
 
 app.get('/healthz', (req, res) => res.json({ status: 'ok', servicio: 'dispensador' }));
 app.use('/', webRoutes);
