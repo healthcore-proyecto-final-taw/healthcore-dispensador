@@ -1,0 +1,23 @@
+<%- include('partials/encabezado') %>
+<h1>Tu receta</h1>
+<p class="ayuda">Folio <%= receta.folio %> · <%= receta.paciente.nombre %></p>
+<ul class="lista">
+  <% medicamentos.forEach(m => { %>
+    <li>
+      <span><%= m.nombre %> <small>x<%= m.cantidad %></small></span>
+      <span class="etiqueta <%= m.disponible ? 'si' : 'no' %>"><%= m.disponible ? 'Disponible' : 'Agotado' %></span>
+    </li>
+  <% }) %>
+</ul>
+<% if (completa) { %>
+  <form method="POST" action="/surtir">
+    <input type="hidden" name="folio" value="<%= receta.folio %>">
+    <input type="hidden" name="codigo" value="<%= codigo %>">
+    <input type="hidden" name="clave" value="<%= clave %>">
+    <button class="boton">Surtir receta</button>
+  </form>
+<% } else { %>
+  <p class="aviso">Este dispensador no tiene todos tus medicamentos. Acude a otro punto de entrega.</p>
+<% } %>
+<a class="secundario" href="/">Cancelar</a>
+<%- include('partials/pie') %>

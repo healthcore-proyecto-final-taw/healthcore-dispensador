@@ -1,0 +1,26 @@
+<%- include('partials/encabezado') %>
+<div class="centrado">
+  <div class="anaquel" id="anaquel">
+    <% medicamentos.forEach(() => { %><span></span><% }) %>
+  </div>
+  <h1 id="mensaje">Preparando tu pedido</h1>
+  <p class="ayuda" id="detalle">Estamos tomando tus medicamentos de los anaqueles.</p>
+</div>
+<%- include('partials/pie') %>
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('#pasos span').forEach(s => s.classList.add('activo'));
+    document.getElementById('anaquel').classList.add('listo');
+    document.getElementById('bandeja').classList.add('iluminada');
+    document.getElementById('bandeja').textContent = 'Retira tu pedido aquí';
+    document.getElementById('mensaje').textContent = 'Retira tu pedido';
+    let segundos = 10;
+    const detalle = document.getElementById('detalle');
+    const contar = () => {
+      detalle.textContent = `Volviendo al inicio en ${segundos} s`;
+      if (segundos-- === 0) location.href = '/';
+      else setTimeout(contar, 1000);
+    };
+    contar();
+  }, 3000);
+</script>
