@@ -1,17 +1,14 @@
 <%- include('partials/encabezado') %>
-<h1>Inventario local</h1>
-<table>
-  <thead>
-    <tr><th>Clave</th><th>Medicamento</th><th>Existencia</th></tr>
-  </thead>
-  <tbody>
-    <% medicamentos.forEach(m => { %>
-      <tr class="<%= m.existencia === 0 ? 'agotado' : '' %>">
-        <td><%= m.clave %></td>
-        <td><%= m.nombre %></td>
-        <td><%= m.existencia === 0 ? 'Agotado' : m.existencia %></td>
-      </tr>
-    <% }) %>
-  </tbody>
-</table>
+<h1>Modo técnico</h1>
+<p class="ayuda">Anaqueles del dispensador</p>
+<div class="anaqueles">
+  <% anaqueles.forEach(a => { %>
+    <div class="celda <%= a.existencia === 0 ? 'vacia' : '' %>">
+      <span class="posicion"><%= a.posicion %></span>
+      <span class="medicamento"><%= a.nombre %></span>
+      <span class="piezas"><%= a.existencia === 0 ? 'Agotado' : `${a.existencia} piezas` %></span>
+    </div>
+  <% }) %>
+</div>
+<a class="secundario" href="/">Salir del modo técnico</a>
 <%- include('partials/pie') %>
