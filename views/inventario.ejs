@@ -1,12 +1,20 @@
 <%- include('partials/encabezado') %>
 <h1>Modo técnico</h1>
 <p class="ayuda">Anaqueles del dispensador</p>
+<% if (aviso) { %>
+  <p class="aviso"><%= aviso %></p>
+<% } %>
 <div class="anaqueles">
   <% anaqueles.forEach(a => { %>
     <div class="celda <%= a.existencia === 0 ? 'vacia' : '' %>">
       <span class="posicion"><%= a.posicion %></span>
       <span class="medicamento"><%= a.nombre %></span>
       <span class="piezas"><%= a.existencia === 0 ? 'Agotado' : `${a.existencia} piezas` %></span>
+      <form class="reabastecer" method="POST" action="/tecnico/reabastecer">
+        <input type="hidden" name="clave" value="<%= a.clave %>">
+        <input type="number" name="cantidad" min="1" max="100" aria-label="Piezas a agregar en <%= a.posicion %>">
+        <button>Agregar</button>
+      </form>
     </div>
   <% }) %>
 </div>

@@ -12,5 +12,6 @@ router.get('/tecnico/acceso', inventarioController.acceso);
 router.post('/tecnico/acceso', inventarioController.entrar);
 router.post('/tecnico/salir', inventarioController.salir);
 router.get('/tecnico', requiereTecnico, inventarioController.mostrar);
+router.post('/tecnico/reabastecer', requiereTecnico, inventarioController.reabastecer);
 
 module.exports = router;
