@@ -6,7 +6,7 @@ const recetas = {
     paciente: { nombre: 'María López' },
     medicamentos: [
       { clave: 'MED-001', nombre: 'Paracetamol 500 mg', cantidad: 2 },
-      { clave: 'MED-004', nombre: 'Clonazepam 2 mg', cantidad: 1 }
+      { clave: 'MED-006', nombre: 'Clonazepam 2 mg', cantidad: 1 }
     ]
   },
   '1002': {
@@ -15,8 +15,8 @@ const recetas = {
     estado: 'vigente',
     paciente: { nombre: 'Juan Pérez' },
     medicamentos: [
-      { clave: 'MED-003', nombre: 'Ibuprofeno 400 mg', cantidad: 1 },
-      { clave: 'MED-006', nombre: 'Loratadina 10 mg', cantidad: 1 }
+      { clave: 'MED-002', nombre: 'Ibuprofeno 400 mg', cantidad: 1 },
+      { clave: 'MED-003', nombre: 'Amoxicilina 500 mg', cantidad: 1 }
     ]
   }
 };
