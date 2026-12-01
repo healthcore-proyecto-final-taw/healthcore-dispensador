@@ -13,11 +13,11 @@ db.exec(`
 
 const iniciales = [
   ['MED-001', 'Paracetamol 500 mg', 40],
-  ['MED-002', 'Amoxicilina 500 mg', 25],
-  ['MED-003', 'Ibuprofeno 400 mg', 30],
-  ['MED-004', 'Clonazepam 2 mg', 10],
+  ['MED-002', 'Ibuprofeno 400 mg', 30],
+  ['MED-003', 'Amoxicilina 500 mg', 0],
+  ['MED-004', 'Omeprazol 20 mg', 20],
   ['MED-005', 'Tramadol 50 mg', 8],
-  ['MED-006', 'Loratadina 10 mg', 0]
+  ['MED-006', 'Clonazepam 2 mg', 10]
 ];
 
 const total = db.prepare('SELECT COUNT(*) AS n FROM inventario').get().n;
@@ -45,4 +45,8 @@ function descontar(items) {
   })(items);
 }
 
-module.exports = { listar, buscar, descontar };
+function reabastecer(clave, cantidad) {
+  return db.prepare('UPDATE inventario SET existencia = existencia + ? WHERE clave = ?').run(cantidad, clave).changes > 0;
+}
+
+module.exports = { listar, buscar, descontar, reabastecer };

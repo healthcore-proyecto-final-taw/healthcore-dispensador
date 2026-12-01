@@ -7,10 +7,16 @@
   <link rel="stylesheet" href="/estilos.css">
 </head>
 <body>
-  <header>
-    <strong>Dispensador Health-Core</strong>
-    <nav>
-      <a href="/inventario">Inventario</a>
-    </nav>
-  </header>
-  <main>
+  <div class="maquina">
+    <div class="barra">
+      <span class="nombre">Dispensador HC-01</span>
+      <span class="estado"><span class="luz"></span><%= modo %></span>
+    </div>
+    <div class="pantalla">
+      <% if (paso > 0) { %>
+        <div class="pasos" id="pasos">
+          <% for (let i = 1; i <= 4; i++) { %>
+            <span class="<%= i <= paso ? 'activo' : '' %>"></span>
+          <% } %>
+        </div>
+      <% } %>

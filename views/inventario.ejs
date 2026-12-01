@@ -1,17 +1,24 @@
 <%- include('partials/encabezado') %>
-<h1>Inventario local</h1>
-<table>
-  <thead>
-    <tr><th>Clave</th><th>Medicamento</th><th>Existencia</th></tr>
-  </thead>
-  <tbody>
-    <% medicamentos.forEach(m => { %>
-      <tr class="<%= m.existencia === 0 ? 'agotado' : '' %>">
-        <td><%= m.clave %></td>
-        <td><%= m.nombre %></td>
-        <td><%= m.existencia === 0 ? 'Agotado' : m.existencia %></td>
-      </tr>
-    <% }) %>
-  </tbody>
-</table>
+<h1>Modo técnico</h1>
+<p class="ayuda">Anaqueles del dispensador</p>
+<% if (aviso) { %>
+  <p class="aviso"><%= aviso %></p>
+<% } %>
+<div class="anaqueles">
+  <% anaqueles.forEach(a => { %>
+    <div class="celda <%= a.existencia === 0 ? 'vacia' : '' %>">
+      <span class="posicion"><%= a.posicion %></span>
+      <span class="medicamento"><%= a.nombre %></span>
+      <span class="piezas"><%= a.existencia === 0 ? 'Agotado' : `${a.existencia} piezas` %></span>
+      <form class="reabastecer" method="POST" action="/tecnico/reabastecer">
+        <input type="hidden" name="clave" value="<%= a.clave %>">
+        <input type="number" name="cantidad" min="1" max="100" aria-label="Piezas a agregar en <%= a.posicion %>">
+        <button>Agregar</button>
+      </form>
+    </div>
+  <% }) %>
+</div>
+<form method="POST" action="/tecnico/salir">
+  <button class="secundario enlace">Salir del modo técnico</button>
+</form>
 <%- include('partials/pie') %>

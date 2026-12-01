@@ -1,7 +1,47 @@
-body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid #ddd; }
-nav a { margin-left: 16px; color: #0b5cad; text-decoration: none; }
-main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
-.agotado { color: #b00020; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #d9dde3; font-family: system-ui, sans-serif; color: #1d2430; }
+.maquina { width: 100%; max-width: 520px; margin: 24px; padding: 20px; border-radius: 24px; background: #2c3440; }
+.barra { display: flex; justify-content: space-between; color: #c9d1dc; font-size: 14px; margin-bottom: 14px; }
+.nombre { font-weight: 600; letter-spacing: 1px; }
+.estado { display: flex; align-items: center; gap: 8px; }
+.luz { width: 10px; height: 10px; border-radius: 50%; background: #3ccf7a; }
+.pantalla { background: #fff; border-radius: 16px; padding: 28px 24px; min-height: 420px; }
+.pasos { display: flex; gap: 6px; margin-bottom: 24px; }
+.pasos span { flex: 1; height: 6px; border-radius: 3px; background: #dfe3e8; }
+.pasos span.activo { background: #1f6feb; }
+h1 { font-size: 26px; margin: 0 0 6px; }
+.ayuda { color: #5b6573; margin: 0 0 20px; }
+label { display: block; font-size: 14px; color: #5b6573; margin: 14px 0 6px; }
+.campo { width: 100%; font-size: 30px; font-family: ui-monospace, monospace; text-transform: uppercase; letter-spacing: 4px; padding: 14px; border: 2px solid #c9d1dc; border-radius: 12px; }
+.campo:focus { outline: none; border-color: #1f6feb; }
+.boton { display: block; width: 100%; margin-top: 24px; padding: 18px; font-size: 20px; text-align: center; text-decoration: none; border: none; border-radius: 12px; background: #1f6feb; color: #fff; cursor: pointer; }
+.secundario { display: block; text-align: center; margin-top: 16px; color: #5b6573; }
+.aviso { color: #b42318; margin-top: 16px; }
+.lista { list-style: none; padding: 0; margin: 0; }
+.lista li { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid #eef0f3; font-size: 18px; }
+.etiqueta { font-size: 14px; padding: 6px 12px; border-radius: 20px; }
+.etiqueta.si { background: #e3f6ea; color: #166534; }
+.etiqueta.no { background: #fde8e7; color: #b42318; }
+.centrado { text-align: center; padding-top: 30px; }
+.icono { width: 96px; height: 96px; margin: 0 auto 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 48px; color: #fff; background: #d97706; }
+.icono.no-encontrada, .icono.sin-conexion, .icono.error { background: #b42318; }
+.icono.ya-surtida { background: #5b6573; }
+.anaquel { display: flex; justify-content: center; gap: 10px; margin-bottom: 28px; }
+.anaquel span { width: 46px; height: 46px; border-radius: 8px; background: #dfe3e8; animation: tomar 0.9s infinite alternate; }
+.anaquel span:nth-child(2) { animation-delay: 0.3s; }
+.anaquel span:nth-child(3) { animation-delay: 0.6s; }
+.anaquel.listo span { animation: none; background: #3ccf7a; }
+@keyframes tomar { to { background: #1f6feb; } }
+.bandeja { margin-top: 18px; height: 64px; border-radius: 12px; background: #1b2129; color: #6b7685; display: flex; align-items: center; justify-content: center; font-size: 15px; border: 2px solid #1b2129; }
+.bandeja.iluminada { background: #e3f6ea; color: #166534; border-color: #3ccf7a; font-weight: 600; }
+.tecnico { display: block; text-align: right; margin-top: 10px; font-size: 12px; color: #6b7685; }
+.anaqueles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.celda { border: 2px solid #dfe3e8; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.celda.vacia { border-color: #f3b4ae; background: #fdf3f2; }
+.posicion { font-weight: 700; color: #1f6feb; }
+.medicamento { font-size: 13px; }
+.piezas { font-size: 12px; color: #5b6573; }
+.enlace { width: 100%; background: none; border: none; font-size: 16px; text-decoration: underline; cursor: pointer; }
+.reabastecer { display: flex; gap: 6px; margin-top: 6px; }
+.reabastecer input { width: 56px; padding: 4px; border: 1px solid #c9d1dc; border-radius: 6px; }
+.reabastecer button { flex: 1; padding: 4px; border: none; border-radius: 6px; background: #1f6feb; color: #fff; cursor: pointer; }
