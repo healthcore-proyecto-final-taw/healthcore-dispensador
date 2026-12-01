@@ -41,3 +41,4 @@ label { display: block; font-size: 14px; color: #5b6573; margin: 14px 0 6px; }
 .posicion { font-weight: 700; color: #1f6feb; }
 .medicamento { font-size: 13px; }
 .piezas { font-size: 12px; color: #5b6573; }
+.enlace { width: 100%; background: none; border: none; font-size: 16px; text-decoration: underline; cursor: pointer; }
