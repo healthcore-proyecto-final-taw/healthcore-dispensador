@@ -1,0 +1,13 @@
+<%- include('partials/encabezado') %>
+<h1>Modo técnico</h1>
+<p class="ayuda">Solo para el personal de la farmacia.</p>
+<form method="POST" action="/tecnico/acceso" autocomplete="off">
+  <label for="pin">PIN</label>
+  <input class="campo" id="pin" name="pin" type="password" inputmode="numeric" autofocus>
+  <% if (aviso) { %>
+    <p class="aviso"><%= aviso %></p>
+  <% } %>
+  <button class="boton">Entrar</button>
+</form>
+<a class="secundario" href="/">Volver al inicio</a>
+<%- include('partials/pie') %>
