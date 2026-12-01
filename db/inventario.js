@@ -45,4 +45,8 @@ function descontar(items) {
   })(items);
 }
 
-module.exports = { listar, buscar, descontar };
+function reabastecer(clave, cantidad) {
+  return db.prepare('UPDATE inventario SET existencia = existencia + ? WHERE clave = ?').run(cantidad, clave).changes > 0;
+}
+
+module.exports = { listar, buscar, descontar, reabastecer };
