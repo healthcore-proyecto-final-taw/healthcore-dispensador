@@ -41,6 +41,10 @@ input.grande { width: 100%; font-size: 24px; letter-spacing: 3px; text-transform
 .piezas { font-size: 12px; color: #6c7280; }
 .reabastecer { display: flex; gap: 6px; margin-top: 6px; }
 .reabastecer input { flex: 1; min-width: 0; width: 100%; padding: 6px 8px; background: #fff; }
+.conexion { margin-top: 18px; padding-top: 18px; border-top: 1px solid #eceef1; }
+.conexion h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+.conexion .sub { margin-bottom: 14px; }
+.conexion .campo { flex: 1; margin: 0; }
 @media (max-width: 560px) {
   .maquina { margin: 0; border-radius: 0; }
   .barra { flex-wrap: wrap; gap: 10px; }

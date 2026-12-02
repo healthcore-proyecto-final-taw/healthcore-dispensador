@@ -41,6 +41,7 @@ El dispensador solo conoce la API del núcleo y su propio inventario. Nunca se c
 - Avisos a pantalla completa: receta no encontrada, ya surtida, vencida, medicamento agotado y núcleo no disponible.
 - Interfaz de kiosco con pasos y bandeja de entrega.
 - Modo técnico protegido con PIN: anaqueles con su existencia y reabastecimiento.
+- Cambio de la API Key desde el modo técnico, con prueba de conexión antes de guardarla.
 - Núcleo simulado para trabajar sin conexión al núcleo real.
 
 ## Rutas del dispensador
@@ -54,6 +55,7 @@ El dispensador solo conoce la API del núcleo y su propio inventario. Nunca se c
 | POST | `/tecnico/acceso` | Valida el PIN y abre la sesión |
 | GET | `/tecnico` | Anaqueles (requiere PIN) |
 | POST | `/tecnico/reabastecer` | Agrega piezas a un anaquel (requiere PIN) |
+| POST | `/tecnico/conexion` | Prueba y guarda una API Key nueva (requiere PIN) |
 | POST | `/tecnico/salir` | Cierra la sesión del técnico |
 | GET | `/healthz` | Estado del servicio |
 
@@ -91,7 +93,7 @@ Abre http://localhost:3000. El inventario se crea en `db/inventario.sqlite` al a
 |---|---|
 | `PORT` | Puerto local (en Render lo asigna la plataforma) |
 | `CORE_URL` | URL del núcleo, sin `/api`. Vacía activa el núcleo simulado |
-| `CORE_API_KEY` | API Key de tipo dispensador generada en el núcleo |
+| `CORE_API_KEY` | API Key de tipo dispensador generada en el núcleo. Se puede reemplazar desde el modo técnico |
 | `TECNICO_PIN` | PIN para entrar al modo técnico |
 
 `.env` no se sube al repositorio. Los nombres de las variables están en `.env.example`.

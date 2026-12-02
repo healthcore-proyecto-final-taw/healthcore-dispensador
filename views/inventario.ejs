@@ -18,6 +18,26 @@
     </div>
   <% }) %>
 </div>
+<div class="conexion">
+  <h2>Conexión con el núcleo</h2>
+  <p class="sub">
+    <% if (key.configurada) { %>
+      API Key de <%= key.origen %>, termina en <strong><%= key.final %></strong>
+    <% } else { %>
+      Sin API Key configurada
+    <% } %>
+  </p>
+  <% if (resultado) { %>
+    <div class="aviso <%= resultado.ok ? '' : 'error' %>"><%= resultado.mensaje %></div>
+  <% } %>
+  <form class="fila" method="POST" action="/tecnico/conexion" autocomplete="off">
+    <div class="campo">
+      <label for="apiKey">API Key nueva</label>
+      <input id="apiKey" name="apiKey" type="password">
+    </div>
+    <button class="btn">Guardar y probar</button>
+  </form>
+</div>
 <form method="POST" action="/tecnico/salir">
   <button class="secundario enlace">Salir del modo técnico</button>
 </form>
