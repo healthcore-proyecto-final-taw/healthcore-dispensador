@@ -1,8 +1,8 @@
 <%- include('partials/encabezado') %>
-<h1>Modo técnico</h1>
-<p class="ayuda">Anaqueles del dispensador</p>
+<h1>Modo <span>técnico</span></h1>
+<p class="sub">Anaqueles del dispensador</p>
 <% if (aviso) { %>
-  <p class="aviso"><%= aviso %></p>
+  <div class="aviso error"><%= aviso %></div>
 <% } %>
 <div class="anaqueles">
   <% anaqueles.forEach(a => { %>
@@ -13,7 +13,7 @@
       <form class="reabastecer" method="POST" action="/tecnico/reabastecer">
         <input type="hidden" name="clave" value="<%= a.clave %>">
         <input type="number" name="cantidad" min="1" max="100" aria-label="Piezas a agregar en <%= a.posicion %>">
-        <button>Agregar</button>
+        <button class="btn chico">Agregar</button>
       </form>
     </div>
   <% }) %>
