@@ -2,15 +2,22 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= titulo %> | Dispensador Health-Core</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %> | Health-Core Farmacia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/healthcore.css">
   <link rel="stylesheet" href="/estilos.css">
 </head>
 <body>
   <div class="maquina">
     <div class="barra">
-      <span class="nombre">Dispensador HC-01</span>
-      <span class="estado"><span class="luz"></span><%= modo %></span>
+      <a class="marca" href="/">
+        <span class="logo claro"><span><i style="height:8px"></i><i style="height:14px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:8px"></i></span></span>
+        Health-Core <span>Farmacia</span>
+      </a>
+      <span class="estado"><span class="luz"></span>HC-01 · <%= modo %></span>
     </div>
     <div class="pantalla">
       <% if (paso > 0) { %>
