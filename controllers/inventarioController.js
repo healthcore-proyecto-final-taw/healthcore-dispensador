@@ -1,5 +1,6 @@
 const inventario = require('../db/inventario');
 const tecnico = require('../middlewares/tecnico');
+const conexion = require('./conexionController');
 
 function acceso(req, res) {
   const aviso = tecnico.pinConfigurado() ? null : 'El modo técnico no está configurado en este dispensador.';
@@ -27,19 +28,34 @@ function anaqueles() {
   }));
 }
 
+function pantalla(res, extras = {}) {
+  res.render('inventario', {
+    titulo: 'Modo técnico',
+    anaqueles: anaqueles(),
+    key: conexion.resumen(),
+    aviso: null,
+    resultado: null,
+    ...extras
+  });
+}
+
 function mostrar(req, res) {
-  res.render('inventario', { titulo: 'Modo técnico', anaqueles: anaqueles(), aviso: null });
+  pantalla(res);
+}
+
+function mostrarConexion(req, res) {
+  pantalla(res.status(req.conexion.ok ? 200 : 400), { resultado: req.conexion });
 }
 
 function reabastecer(req, res) {
   const cantidad = Number(req.body.cantidad);
   if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 100) {
-    return res.status(400).render('inventario', { titulo: 'Modo técnico', anaqueles: anaqueles(), aviso: 'La cantidad debe ser un número entero entre 1 y 100.' });
+    return pantalla(res.status(400), { aviso: 'La cantidad debe ser un número entero entre 1 y 100.' });
   }
   if (!inventario.reabastecer(req.body.clave, cantidad)) {
-    return res.status(404).render('inventario', { titulo: 'Modo técnico', anaqueles: anaqueles(), aviso: 'Ese medicamento no está en los anaqueles.' });
+    return pantalla(res.status(404), { aviso: 'Ese medicamento no está en los anaqueles.' });
   }
   res.redirect('/tecnico');
 }
 
-module.exports = { acceso, entrar, salir, mostrar, reabastecer };
+module.exports = { acceso, entrar, salir, mostrar, mostrarConexion, reabastecer };
