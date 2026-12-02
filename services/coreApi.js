@@ -1,5 +1,12 @@
+const configuracion = require('../db/configuracion');
+
 const CORE_URL = process.env.CORE_URL;
-const CORE_API_KEY = process.env.CORE_API_KEY;
+
+function apiKeyActual() {
+  const guardada = configuracion.obtener('core_api_key');
+  if (guardada) return { valor: guardada, origen: 'modo técnico' };
+  return { valor: process.env.CORE_API_KEY || '', origen: 'variables de entorno' };
+}
 
 function error(status, mensaje) {
   const e = new Error(mensaje);
@@ -25,7 +32,7 @@ async function llamar(metodo, ruta, body, headersExtra = {}) {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
-        'X-API-KEY': CORE_API_KEY,
+        'X-API-KEY': apiKeyActual().valor,
         ...headersExtra
       },
       body: body ? JSON.stringify(body) : undefined,
@@ -48,4 +55,4 @@ async function llamar(metodo, ruta, body, headersExtra = {}) {
   return datos;
 }
 
-module.exports = { llamar };
+module.exports = { llamar, apiKeyActual };
